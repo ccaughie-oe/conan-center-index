@@ -405,3 +405,6 @@ class OpenvinoConan(ConanFile):
             openvino_tensorflow_lite.libs = ["openvino_tensorflow_lite_frontend"]
             openvino_tensorflow_lite.requires = ["Runtime", "flatbuffers::flatbuffers"]
 
+        if self.settings.os == "Windows" and self.settings.build_type == "Debug":
+            for component in self.cpp_info.components.values():
+                component.libs = [libname + 'd' for libname in component.libs]
